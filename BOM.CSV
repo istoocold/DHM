@@ -1,0 +1,22 @@
+Item,Quantity,References,Part to buy,Specification,Source,Notes
+Microcontroller,1,handle_barr:U1,Seeed Studio XIAO ESP32C3,Complete development board matching MODULE_XIAO_ESP32C3 footprint,https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html,Schematic specifies C3; earlier journal research mentions C6. Battery supply wiring remains unresolved; see PCB/README.md.
+GPS,1,handle_barr:GPS1,NEO-6M UART GPS module with antenna,3.3 V-compatible supply and UART; VCC / RX / TX / GND wire pads,,Match module dimensions to the CAD assembly.
+Audio amplifier,1,handle_barr:J2,MAX98357A I2S mono amplifier breakout,Seven PCB wire pads; speaker attaches directly to amplifier breakout,,"Complete breakout, not bare IC. GAIN net is not driven on main board."
+Joystick,1,handle_barr:J6,PS2-style analog joystick module,Two analog axes plus push switch; five wires; use 3.3 V supply,,Match physical module to the CAD model; no exact orderable module is specified.
+Indicator LEDs,3,daisy_light:D1 D2 D3,WS2812B RGB LED,Bare 5050 four-pad LED; PLCC4 5.0x5.0 mm P3.2 mm,https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf,Board labels supply 3V3; confirm selected LED voltage rating before purchase.
+Battery charger IC,1,handle_barr:U2,MCP73831-2-OT,Single-cell charger; SOT-23-5; schematic value MCP73831-2-OT,,Select exact orderable variant after checking charging voltage/current.
+Resistor,1,handle_barr:R1,220 kilohm axial resistor,DIN0207 body; 7.62 mm lead pitch,,Schematic value 220ko; connected between SD and 3V3.
+Resistor,1,handle_barr:R2,2 kilohm axial resistor,DIN0207 body; 7.62 mm lead pitch,,Charger PROG resistor; schematic value 2kΩ.
+Capacitor,1,handle_barr:C1,10 uF nonpolar through-hole capacitor,5 mm lead pitch; footprint body 7.5x5 mm,,Voltage rating and exact purchasable part not specified.
+Charger capacitors,2,handle_barr:C2 C3,Capacitors; value confirmation required,Schematic says 4.7 without units; 5 mm lead pitch; footprint body 6x2.5 mm,,Previous BOM assumed 4.7 uF; confirm intended capacitance and voltage rating before ordering.
+Bulk capacitor,1,handle_barr:C4,22 uF radial electrolytic capacitor,5 mm body diameter; 2.5 mm lead pitch,,Footprint is polarized although schematic symbol is generic C; pad 1 BAT_SYS / pad 2 GND.
+Speaker,1,handle_barr:J1 SPKR (schematic only),Speaker compatible with amplifier breakout,"Impedance, power rating and enclosure fit must be selected",,No J1 speaker footprint on main PCB; wire directly to amplifier output per journal.
+Battery,1,handle_barr:J5,Single-cell rechargeable LiPo battery,3.7 V nominal / 4.2 V full; capacity and enclosure size not specified,,Battery and system supply connection needs circuit review before assembly.
+USB power input,1,handle_barr:J7,USB 5 V power breakout or cable,VBUS and GND to two solder pads; connector form must fit enclosure,,"PCB has wire pads, not an on-board USB socket."
+Horn button,1,handle_barr:J4,Normally-open momentary push button,Two wire contacts; physical size to fit enclosure,,Distinct from joystick push switch in the schematic.
+Power switch,1,handle_barr:PWR1,Latching SPST switch,Two contacts; switch rating and mechanical fit to be selected,,PWR1 is BAT_RAW to BAT_SYS. Do not use extra PCB J3 PWR_SLIDE pads as switch: they connect BAT_SYS to GND.
+Main PCB,1,handle_barr,Custom two-layer main PCB,PCB/handle_barr.zip; 1.6 mm modeled board thickness,,Review PCB/README.md before fabrication; unresolved electrical issues remain.
+LED PCB,1,daisy_light,Custom two-layer LED PCB,PCB/daisy_light.zip; 1.6 mm modeled board thickness,,Three LEDs; connect by net names rather than matching pad numbers.
+LED interconnect,1,handle_barr:J3 Conn_01x03 to daisy_light:J1,Three-conductor insulated wire harness,LED_DIN to LED_DIN; 3V3 to 3V3; GND to GND,,Main pad order 1 DATA / 2 GND / 3 3V3; LED pad order 1 DATA / 2 3V3 / 3 GND. Do not wire straight through.
+Hookup wire,1,GPS1 J2 J4 J5 J6 J7 PWR1,Assorted insulated hookup wire,One assembly set; lengths and gauges to suit fit and current,,"Solder pads are part of PCBs, not additional connectors to buy."
+Enclosure and mounting hardware,TBD,FreeCAD assembly,"Printed enclosure, back panel and clamp; matching fasteners",Use PRINTABLES exports and source CAD to determine hardware sizes and count,,Exact screw sizes/count are not specified in schematic or journal; do not assume SAGE M2 hardware applies.
